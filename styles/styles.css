@@ -1,0 +1,573 @@
+header, nav, main, footer { display: block; }
+
+/* Sets the overall background color and default font for the website */
+body {
+    background-color: #F7F2EA;
+    background-image: url("../images/background.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+/* Centers the website content and gives the page a cozy cream background */
+#wrapper {
+    width: 960px;
+    margin: 30px auto;
+    background-color: rgba(255, 253, 249, 0.92);
+    color: #5A4036;
+    box-shadow: 0 8px 20px rgba(74, 56, 47, 0.25);
+    border-radius: 14px;
+    overflow: hidden;
+}
+/* Styles the main website title */
+h1 {
+    background-repeat: no-repeat;
+    background-color: #EFD6D2;
+    height: 110px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 4.5em;
+    padding-left: 220px;
+    padding-top: 20px;
+    text-shadow: 3px 3px 3px #C7A98B;
+    margin-bottom: 0;
+}
+/* Styles secondary headings to match the Bed & Breakfast theme */
+h2 {
+    color: #8A6248;
+    font-family: Georgia, "Times New Roman", serif;
+    transition: transform 0.3s ease, color 0.3s ease;
+    border-bottom: 2px solid #7C8A72;
+    padding-bottom: 5px;
+    width: fit-content;
+}
+
+h2:hover {
+    transform: translateX(5px);
+    color: #7C8A72;
+}
+
+/* Vertical navigation menu displayed on the left side of the page */
+nav { 
+      background-color: #7C8A72;
+      padding-top: 20px;
+      float: left;
+      width: 200px; 
+      font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+/* Removes normal bullets from the navigation list */
+
+nav ul { 
+       list-style-type: none; 
+       padding-left: 20px;
+       margin: 0;
+ }
+
+ /* Adds spacing between navigation links */
+
+nav li { 
+       padding-bottom: 5px;
+       font-weight: bold;
+}
+
+/* Animated underline */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 10px;
+    bottom: 2px;
+    background-color: #4A382F;
+    transition: width 0.3s ease;
+}
+
+/* Styles navigation links and removes the default underline */
+nav a {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    color: #FFFDFC;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: color 0.3s ease,
+                background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+/* Hover only links that are NOT the current page */
+nav a:not(.active):hover {
+    color: #4A382F;
+    background-color: #D6C2AE;
+    transform: translateX(4px);
+}
+
+
+/* Current page */
+nav a.active {
+    background-color: #D6C2AE;
+    color: #4A382F;
+    font-weight: bold;
+}
+
+nav a:not(.active):hover::after {
+    width: calc(100% - 20px);
+}
+
+/* Keeps underline off the current page */
+nav a.active::after {
+    width: 0;
+}
+
+/* Changes link color when the mouse is placed over it */
+nav a:hover { color: #D6C2AE; }
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Main content area is offset to leave room for the vertical navigation */
+main { background-color: #FFF8F3;
+          margin-left: 200px;
+          padding: 1px 20px 20px 20px;   
+		  min-height: 300px;
+}
+
+/* Makes content images feel interactive */
+main img {
+    border-radius: 10px;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+main img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 15px rgba(74, 56, 47, 0.25);
+}
+
+
+/* Smooth button animation */
+.button {
+    display: inline-block;
+    background-color: #7C8A72;
+    color: #FFFDFC;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: #5F6C57;
+    transform: translateY(-3px);
+}
+
+
+footer {
+       background-color: #EFD6D2;
+       color: #5A4036;
+       margin-left: 200px;
+       padding: 20px;
+       text-align: center;
+	   font-size: small;
+	   font-style: italic;
+       border-top: 2px solid #D6C2AE;
+}
+       
+
+/* Improves readability of paragraph text */
+p {
+    line-height: 1.6;
+    color: #5A4036;
+}
+
+/* Adds spacing to lists inside the main content */
+main ul {
+    color: #5A4036;
+    line-height: 1.8;
+}
+
+.stay {
+    width: 150px;
+    height: auto;
+}
+
+/* Logo */
+.logo {
+    width: 160px;
+    height: auto;
+
+    /* Makes the logo pivot like a waving hand */
+    transform-origin: bottom center;
+}
+
+/* Logo entrance animation */
+@keyframes logoIntro {
+    0% {
+        opacity: 0;
+        transform: translateY(-25px) scale(0.9);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Hand-wave animation when you hover */
+.logo:hover {
+    animation: handWave 0.8s ease-in-out;
+}
+
+@keyframes handWave {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    20% {
+        transform: rotate(14deg);
+    }
+
+    40% {
+        transform: rotate(-10deg);
+    }
+
+    60% {
+        transform: rotate(12deg);
+    }
+
+    80% {
+        transform: rotate(-6deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #D6C2AE;
+    padding: 20px;
+}
+
+/* Fade-in animation for the main page content */
+main {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero section at the top of the home page */
+.hero {
+    background-color: rgba(214, 194, 174, 0.94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 30px;
+    text-align: left;
+}
+
+/* Text area inside the hero section */
+.hero-text {
+    max-width: 520px;
+}
+
+/* Main website title */
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #4A382F;
+    font-size: 3.5em;
+    margin: 0 0 5px 0;
+    padding: 0;
+    height: auto;
+    background-image: none;
+    background-color: transparent;
+    text-shadow: 2px 2px 3px #C7A98B;
+}
+
+/* Short slogan under the title */
+.tagline {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4em;
+    font-style: italic;
+    color: #7C8A72;
+    margin: 5px 0 10px;
+}
+
+
+
+/* View Our Rooms button */
+.button {
+    display: inline-block;
+    background-color: #7C8A72;
+    color: #FFFDFC;
+    padding: 12px 22px;
+    margin-top: 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.button:hover {
+    background-color: #5F6C57;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(74, 56, 47, 0.25);
+}
+
+/* Scenic home page image */
+.stay {
+    width: 450px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 14px rgba(74, 56, 47, 0.25);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stay:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 18px rgba(74, 56, 47, 0.35);
+}
+
+/* Slideshow container */
+.slideshow-container {
+    width: 80%;
+    max-width: 600px;
+    margin: 30px auto;
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(74, 56, 47, 0.25);
+}
+
+/* Hide slides by default */
+.slide {
+    display: none;
+}
+
+/* Slideshow images */
+.slide img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Fade effect */
+.fade {
+    animation: slideshowFade 1s ease-in-out;
+}
+
+@keyframes slideshowFade {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+
+/* =====================================
+   PHASE 2 - FINAL WEBSITE IMPROVEMENTS
+   ===================================== */
+
+/* Consistent font and page spacing */
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    margin: 0;
+}
+
+/* Makes the website fit smaller screens */
+#wrapper {
+    width: 960px;
+    max-width: calc(100% - 24px);
+}
+
+/* Darker sage green for readable navigation */
+nav {
+    background-color: #52634A;
+}
+
+/* Improves button contrast */
+.button {
+    background-color: #52634A;
+}
+
+.button:hover {
+    background-color: #43543C;
+}
+
+/* Keeps the tagline easy to read */
+.tagline {
+    color: #41553D;
+}
+
+/* Highlights the page currently being viewed */
+nav a.active,
+nav a[aria-current="page"] {
+    background-color: #D6C2AE;
+    color: #4A382F;
+}
+
+/* Prevents active navigation text from disappearing */
+nav a.active:hover,
+nav a[aria-current="page"]:hover {
+    background-color: #D6C2AE;
+    color: #4A382F;
+    transform: none;
+}
+
+/* Removes the animated underline on active pages */
+nav a.active::after,
+nav a.active:hover::after,
+nav a[aria-current="page"]::after,
+nav a[aria-current="page"]:hover::after {
+    width: 0;
+}
+
+/* Visible keyboard navigation */
+nav a:focus-visible,
+.button:focus-visible {
+    outline: 3px solid #FFFDFC;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #4A382F;
+}
+
+/* Responsive layout for phones and tablets */
+@media (max-width: 700px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .logo {
+        width: 130px;
+    }
+
+    nav {
+        float: none;
+        width: 100%;
+        padding: 12px 0;
+        box-sizing: border-box;
+    }
+
+    nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding: 0 12px;
+    }
+
+    nav li {
+        padding: 0;
+    }
+
+    main,
+    footer {
+        margin-left: 0;
+    }
+
+    main {
+        padding: 20px;
+    }
+
+    .slideshow-container {
+        width: 100%;
+    }
+
+    .slide img {
+        height: 260px;
+    }
+}
+
+/* Accessibility: reduce animations when requested */
+@media (prefers-reduced-motion: reduce) {
+    main,
+    .fade,
+    .logo:hover {
+        animation: none;
+    }
+}
+
+
+
+/* Weekend Events Page Images */
+.event-image {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(74, 56, 47, 0.25);
+    transition: transform 0.3s ease;
+}
+
+
+/* Navigation effect when clicking a link */
+nav a:not(.active):active {
+    background-color: #EFD6D2;
+    color: #4A382F;
+    transform: scale(0.97);
+}
+
+
+/* Slight zoom when hovering over images */
+.event-image:hover {
+    transform: scale(1.03);
+}
+
+
+/* Navigation effect when clicking a link */
+nav a:not(.active):active {
+    background-color: #EFD6D2;
+    color: #4A382F;
+    transform: scale(0.97);
+}
+
+
+/* Fix Contact Page Image */
+
+.site-image {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+/* Stop contact image from zooming */
+main img.site-image:hover {
+    transform: none;
+    box-shadow: none;
+}
