@@ -9,6 +9,7 @@
       
     <title>The Stay Inn</title>
     <link href="styles/styles.css" rel="stylesheet" type="text/css">
+
 </head>
 
 <body>
@@ -139,29 +140,19 @@
     </footer>
 
 </div>
-
 <script>
-    let slideIndex = 0;
+    const innLocation = [30.27555, -98.8727];
 
-    showSlides();
+    const map = L.map('map').setView(innLocation, 15);
 
-    function showSlides() {
-        let slides = document.getElementsByClassName("slide");
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
 
-        for (let i = 0; i < slides.length; i++) {
-            slides[i].style.display = "none";
-        }
-
-        slideIndex++;
-
-        if (slideIndex > slides.length) {
-            slideIndex = 1;
-        }
-
-        slides[slideIndex - 1].style.display = "block";
-
-        setTimeout(showSlides, 4000);
-    }
+    L.marker(innLocation).addTo(map)
+        .bindPopup('<strong>The Stay Inn</strong><br>Fredericksburg, Texas')
+        .openPopup();
 </script>
 
 </body>

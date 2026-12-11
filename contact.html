@@ -10,6 +10,16 @@
 
     <title>Contact Us | The Stay Inn</title>
     <link href="styles/styles.css" rel="stylesheet">
+    <!-- Leaflet CSS -->
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<!-- Leaflet JavaScript -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+
+<!-- Custom Map JavaScript -->
+<script src="scripts/map.js" defer></script>
+
 </head>
 
 <body>
@@ -83,11 +93,18 @@
 
 <h3>Our Address</h3>
 
+
 <p>
     The Stay Inn<br>
-    123 Example Lane<br>
-    Amarillo, TX 79101
+    West Main Street, Historic District<br>
+    Fredericksburg, TX 78624
 </p>
+
+<section class="location-section">
+    <h2>Find Us</h2>
+    <p>Visit The Stay Inn in beautiful Fredericksburg, Texas.</p>
+    <div id="map"></div>
+</section>
 
 <h3>Phone Number</h3>
 
@@ -153,6 +170,7 @@
     </footer>
 
 </div>
+
 
 </body>
 </html>
